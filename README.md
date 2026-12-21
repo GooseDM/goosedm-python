@@ -53,9 +53,8 @@ timeouts on reads. Change that with `max_retries`. Read methods take filters as 
 
 ## Every method
 
-`get_usage`, `list_accounts`, `get_account`, `set_test_mode`, `list_test_runs`, `disconnect_account`,
-`list_automations`, `create_automation`, `list_recent_posts`, `get_post_stats`, `get_daily_stats`,
-`list_activity`, `retry_dm`, `get_automation`, `update_automation`, `delete_automation`, and `request(method, path, body)`
-for anything else. They're made from the same list as the API docs and GooseDM's MCP server, so they always match.
+Every API action is a method with the same name as in the [API docs](https://goosedm.com/docs/api): `list_automations`,
+`create_automation`, `duplicate_automation`, `rewind_automation`, `get_analytics`, `list_activity`, `get_queue`,
+`list_conversations`, `reply_to_conversation`, `list_emails` and the rest, plus `request(method, path, body)` for anything else. They're made from the same list as the API docs and GooseDM's MCP server, so they always match.
 
 MIT licence. GooseDM is a trading name of Sneakspot Ltd and isn't part of Meta or Instagram.
