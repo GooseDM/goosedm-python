@@ -1,6 +1,6 @@
 # GooseDM for Python
 
-The official SDK for the [GooseDM API](https://goosedm.com/docs/api). Set up Instagram comment-to-DM automations,
+The official SDK for the [GooseDM API](https://goosedm.com/docs/api). Set up comment-to-DM automations for Instagram and Facebook Pages,
 read per-post stats and retry failed DMs from Python. No dependencies, Python 3.9 and up.
 
 ```sh
@@ -47,14 +47,14 @@ except GooseDMError as e:
         print(e.message)
 ```
 
-"Too many requests" (429) is tried again twice, after 10 and then 30 seconds, and so are server errors and
+"Too many requests" (429) is tried again twice, each time after the wait the API asks for (10 seconds), and so are server errors and
 timeouts on reads. Change that with `max_retries`. Read methods take filters as keywords, such as
 `goose.list_activity(account_id, only="problems")`.
 
 ## Every method
 
-Every API action is a method with the same name as in the [API docs](https://goosedm.com/docs/api): `list_automations`,
+Every API action that answers with JSON is a method with the same name as in the [API docs](https://goosedm.com/docs/api): `list_automations`,
 `create_automation`, `duplicate_automation`, `rewind_automation`, `get_analytics`, `list_activity`, `get_queue`,
-`list_conversations`, `reply_to_conversation`, `list_emails` and the rest, plus `request(method, path, body)` for anything else. They're made from the same list as the API docs and GooseDM's MCP server, so they always match.
+`list_conversations`, `reply_to_conversation`, `list_emails` and the rest, plus `request(method, path, body)` for anything else (the emails CSV download has no method: `list_emails` has the same rows). They're made from the same list as the API docs and GooseDM's MCP server, so they always match.
 
 MIT licence. GooseDM is a trading name of Sneakspot Ltd and isn't part of Meta or Instagram.
